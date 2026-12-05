@@ -1,0 +1,11 @@
+pair,A,A_lo90,A_hi90,peak_delay_min,delay_lo90,delay_hi90
+central_to_kendall,0.179,0.153,0.23,1.289,1.098,1.657
+harvard_to_central,0.149,0.129,0.158,1.357,1.17,1.431
+harvard_to_common,0.284,0.233,0.312,6.044,4.954,6.646
+harvard_to_inman,0.338,0.311,0.37,2.979,2.741,3.255
+harvard_to_kendall,0.214,0.197,0.24,2.823,2.604,3.162
+harvard_to_porter,0.347,0.313,0.372,2.434,2.2,2.615
+kendall_to_common,0.212,0.177,0.225,2.218,1.851,2.346
+porter_to_alewife,0.577,0.524,0.616,5.014,4.555,5.353
+porter_to_davis,0.391,0.345,0.437,2.224,1.961,2.486
+porter_to_harvard,0.144,0.12,0.156,1.566,1.307,1.697

@@ -1,5 +1,5 @@
 seed = 0   t0 quantile = 0.05
-rows: 8599 total, 2519 train, 2150 test; test dates present: ['2026-11-23', '2026-11-24', '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03']
+rows: 8619 total, 2519 train, 2150 test; test dates present: ['2026-11-23', '2026-11-24', '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03']
 MS2 profile: 24 intervals, noon 211 -> peak 314 at 17:15 (+49%)
 
 == 1. Verification: recover known (A, beta) from synthetic data ==
@@ -70,5 +70,5 @@ MS2 profile: 24 intervals, noon 211 -> peak 314 at 17:15 (+49%)
   porter_to_harvard    A 0.144 [0.121, 0.158]
 
 == 7. Weekend check: scale weekday traffic by s, predict weekend times ==
-  weekend rows 2480; best s = 0.60 (MAE 0.54) vs s = 1 (MAE 1.08) vs weekday slot-mean baseline (MAE 1.13)
+  weekend rows 2500; best s = 0.60 (MAE 0.54) vs s = 1 (MAE 1.09) vs weekday slot-mean baseline (MAE 1.14)
   NOTE: s is tuned on the weekend data, so this is a fit, not a validation, until s comes from an outside source (a weekend count at the same station).

@@ -1,0 +1,33 @@
+{
+ "beta": 3.283,
+ "beta_90pct_interval": [
+  3.113,
+  3.495
+ ],
+ "held_out_MAE_min": {
+  "model (shared beta)": 0.556,
+  "baseline: same-slot mean of train days": 0.529,
+  "baseline: Mapbox typical": 1.593
+ },
+ "model_minus_baseline_MAE_min": [
+  0.027,
+  0.016,
+  0.038
+ ],
+ "shared_vs_perpair_MAE": [
+  0.556,
+  0.552
+ ],
+ "construction_diff_in_diff_min": 0.043,
+ "weekend_best_scale": 0.55,
+ "braess": {
+  "segments_tested": 227,
+  "segments_negative": 17,
+  "largest_delta_vh": -8.16,
+  "base_total_vh": 1478.0,
+  "survive_all_variants": 13,
+  "best_lane_addition_vh": -30.0
+ },
+ "seed": 0,
+ "n_boot": 200
+}

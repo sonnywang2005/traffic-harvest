@@ -1,0 +1,26 @@
+edge,name,road_class,lanes,base_v_over_c,delta_vehicle_hours,delta_pct
+469,Brattle Street,primary,1.0,3.62,-29.869362254214366,-2.02
+782,Tremont Street,primary,3.0,1.73,-19.717909543102905,-1.33
+252,Somerville Avenue,primary,1.0,3.02,-18.51786832188759,-1.25
+658,Brattle Street,primary,2.0,2.0,-17.665987191675413,-1.19
+861,Temple Place,secondary,2.0,1.66,-14.46577679516622,-0.98
+3777,Massachusetts Avenue,primary,2.0,1.51,-8.521317649090406,-0.58
+659,Brattle Street,primary,2.0,1.81,-7.937178546876112,-0.54
+3210,Peabody Street,primary,2.0,1.81,-7.722376072734278,-0.52
+584,Massachusetts Avenue,primary,1.5,1.21,-3.725628715957555,-0.25
+526,John F. Kennedy Street,primary,1.5,1.35,-3.151304003922178,-0.21
+210,John F. Kennedy Street,primary,1.5,1.35,-2.5531568256194532,-0.17
+231,Massachusetts Avenue,primary,1.5,1.21,-2.379953624377322,-0.16
+566,Cambridgepark Drive,secondary,2.0,1.42,-2.223878497579335,-0.15
+712,Massachusetts Avenue,primary,2.0,1.21,-2.0390372444114746,-0.14
+1268,Washington Street,primary,2.0,1.41,-1.9518528504979713,-0.13
+590,Massachusetts Avenue,primary,1.5,1.21,-1.8195931164150352,-0.12
+753,Park Street,primary,1.0,1.39,-1.6670560302361537,-0.11
+1355,North Harvard Street,primary,1.0,2.03,-1.5405393348312373,-0.1
+3379,Massachusetts Avenue,primary,1.0,1.96,-1.4591353526072908,-0.1
+3471,Eliot Street,primary,1.5,1.35,-1.372445928766183,-0.09
+320,Rindge Avenue,tertiary,1.5,1.25,-0.4078058886921099,-0.03
+675,Rindge Avenue,tertiary,1.0,1.87,-0.28500313601989546,-0.02
+2804,Cambridgepark Drive,secondary,2.0,1.42,-0.1588484652970692,-0.01
+360,Rindge Avenue,tertiary,1.0,1.87,-0.0314985054551471,-0.0
+364,Rindge Avenue,tertiary,1.5,1.25,0.1333751758447761,0.01

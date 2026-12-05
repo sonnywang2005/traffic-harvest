@@ -1,0 +1,11 @@
+pair,demand_veh_per_h,freeflow_net_min,target_5pm_min,equilibrium_min,observed_ratio
+harvard_to_porter,1955.0,3.35,4.37,4.37,1.304
+porter_to_harvard,511.0,4.12,4.59,4.59,1.114
+harvard_to_central,86.0,3.14,3.55,3.65,1.13
+central_to_kendall,889.0,2.86,3.31,3.31,1.157
+harvard_to_kendall,134.0,5.65,6.6,6.83,1.167
+porter_to_davis,475.0,2.17,2.94,2.94,1.351
+porter_to_alewife,2414.0,3.38,5.12,5.12,1.514
+harvard_to_inman,706.0,3.15,4.06,4.07,1.288
+harvard_to_common,4729.0,9.64,11.58,11.56,1.201
+kendall_to_common,453.0,4.27,4.91,4.99,1.151

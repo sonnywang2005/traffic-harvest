@@ -1,0 +1,74 @@
+seed = 0   t0 quantile = 0.05
+rows: 8599 total, 2519 train, 2150 test; test dates present: ['2026-11-23', '2026-11-24', '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03']
+MS2 profile: 24 intervals, noon 211 -> peak 314 at 17:15 (+49%)
+
+== 1. Verification: recover known (A, beta) from synthetic data ==
+  harvard_to_porter    A 0.30 -> 0.303   success=True
+  porter_to_alewife    A 0.60 -> 0.585   success=True
+  porter_to_davis      A 0.15 -> 0.146   success=True
+  shared beta 2.0 -> 1.972
+  A=0 limit returns t0 at every slot: OK
+
+== 2. Fit on training weekdays (shared beta) ==
+  beta = 3.283   success=True
+  central_to_kendall   t0  7.19 min   A 0.179   peak delay 1.29 min   n=252
+  harvard_to_central   t0  9.08 min   A 0.149   peak delay 1.36 min   n=251
+  harvard_to_common    t0 21.27 min   A 0.284   peak delay 6.04 min   n=252
+  harvard_to_inman     t0  8.81 min   A 0.338   peak delay 2.98 min   n=252
+  harvard_to_kendall   t0 13.20 min   A 0.214   peak delay 2.82 min   n=252
+  harvard_to_porter    t0  7.02 min   A 0.347   peak delay 2.43 min   n=252
+  kendall_to_common    t0 10.44 min   A 0.212   peak delay 2.22 min   n=252
+  porter_to_alewife    t0  8.70 min   A 0.577   peak delay 5.01 min   n=252
+  porter_to_davis      t0  5.68 min   A 0.391   peak delay 2.22 min   n=252
+  porter_to_harvard    t0 10.89 min   A 0.144   peak delay 1.57 min   n=252
+
+== 3. Held-out weekdays: model vs no-model baselines (MAE, minutes) ==
+  model (shared beta)                        MAE 0.56   RMSE 0.80   bias +0.08
+  baseline: same-slot mean of train days     MAE 0.53   RMSE 0.75   bias +0.13
+  baseline: Mapbox typical                   MAE 1.59   RMSE 1.82   bias -1.59
+  by test day (model / slot-mean):
+    2026-11-23  0.65 / 0.61   (n=360)
+    2026-11-24  0.51 / 0.48   (n=350)
+    2026-11-30  0.62 / 0.62   (n=360)
+    2026-12-01  0.49 / 0.47   (n=360)
+    2026-12-02  0.51 / 0.46   (n=360)
+    2026-12-03  0.55 / 0.52   (n=360)
+  by pair (model / slot-mean):
+    central_to_kendall   0.34 / 0.36
+    harvard_to_central   0.30 / 0.31
+    harvard_to_common    1.11 / 1.01
+    harvard_to_inman     0.48 / 0.43
+    harvard_to_kendall   0.63 / 0.66
+    harvard_to_porter    0.40 / 0.38
+    kendall_to_common    0.57 / 0.59
+    porter_to_alewife    0.96 / 0.82
+    porter_to_davis      0.32 / 0.30
+    porter_to_harvard    0.44 / 0.43
+
+== 4. Assumption test: one beta for all pairs vs a beta per pair ==
+  per-pair beta: cent>kend 2.29  harv>cent 2.19  harv>comm 2.58  harv>inma 3.38  harv>kend 2.48  harv>port 3.43  kend>comm 2.23  port>alew 3.91  port>davi 3.77  port>harv 0.64
+  training SSE (log): shared 9.637   per-pair 9.198   (per-pair has 9 extra parameters)
+  held-out MAE: shared 0.556   per-pair 0.552
+
+== 5. Sensitivity to the t0 quantile ==
+  q=0.02  beta 2.85  mean A 0.308  held-out MAE 0.560
+  q=0.05  beta 3.28  mean A 0.284  held-out MAE 0.556
+  q=0.10  beta 3.79  mean A 0.259  held-out MAE 0.556
+  Mapbox no-traffic t0 vs observed 5%: central_to_k 1.13x  harvard_to_c 1.12x  harvard_to_c 1.15x  harvard_to_i 1.17x  harvard_to_k 1.12x  harvard_to_p 1.13x  kendall_to_c 1.09x  porter_to_al 1.18x  porter_to_da 1.06x  porter_to_ha 1.09x
+
+== 6. Bootstrap over training days (200 resamples), 90% intervals ==
+  beta 3.283 [3.140, 3.521]
+  central_to_kendall   A 0.179 [0.151, 0.233]
+  harvard_to_central   A 0.149 [0.126, 0.160]
+  harvard_to_common    A 0.284 [0.232, 0.305]
+  harvard_to_inman     A 0.338 [0.317, 0.366]
+  harvard_to_kendall   A 0.214 [0.195, 0.232]
+  harvard_to_porter    A 0.347 [0.322, 0.374]
+  kendall_to_common    A 0.212 [0.177, 0.222]
+  porter_to_alewife    A 0.577 [0.539, 0.618]
+  porter_to_davis      A 0.391 [0.356, 0.434]
+  porter_to_harvard    A 0.144 [0.121, 0.158]
+
+== 7. Weekend check: scale weekday traffic by s, predict weekend times ==
+  weekend rows 2480; best s = 0.60 (MAE 0.54) vs s = 1 (MAE 1.08) vs weekday slot-mean baseline (MAE 1.13)
+  NOTE: s is tuned on the weekend data, so this is a fit, not a validation, until s comes from an outside source (a weekend count at the same station).

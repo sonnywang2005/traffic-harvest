@@ -1,0 +1,11 @@
+pair,t0_min,A,beta,peak_delay_min,model_MAE_min,baseline_MAE_min
+central_to_kendall,7.192,0.179,3.283,1.289,0.342,0.356
+harvard_to_central,9.082,0.149,3.283,1.357,0.301,0.311
+harvard_to_common,21.268,0.284,3.283,6.044,1.112,1.01
+harvard_to_inman,8.807,0.338,3.283,2.979,0.478,0.43
+harvard_to_kendall,13.195,0.214,3.283,2.823,0.635,0.663
+harvard_to_porter,7.023,0.347,3.283,2.434,0.396,0.383
+kendall_to_common,10.444,0.212,3.283,2.218,0.566,0.587
+porter_to_alewife,8.696,0.577,3.283,5.014,0.965,0.817
+porter_to_davis,5.684,0.391,3.283,2.224,0.32,0.303
+porter_to_harvard,10.895,0.144,3.283,1.566,0.443,0.427

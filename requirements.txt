@@ -1,0 +1,10 @@
+# Python 3.13 (3.11+ should work). Install: pip install -r requirements.txt
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+matplotlib==3.11.2
+jupyter==1.1.1
+ipykernel==7.4.0
+# only for analysis/build_network.py (downloading the OSM network; the result is committed in data/network/)
+# osmnx==2.0.6
+# networkx==3.6

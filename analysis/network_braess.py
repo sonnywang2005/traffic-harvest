@@ -126,60 +126,54 @@ def observed_peak_ratio(path, pairs):
     return (peak / t0).reindex(pairs)
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--beta", type=float, default=3.28)
-    ap.add_argument("--alpha", type=float, default=0.15)
-    ap.add_argument("--top", type=int, default=25, help="edges to report / lanes to try adding")
-    args = ap.parse_args()
-    (ROOT / "results").mkdir(exist_ok=True)
-
+def load_network():
+    """Edges, nodes, pair table and the Network object."""
     edges = pd.read_csv(NET / "edges.csv")
     nodes = pd.read_csv(NET / "nodes.csv")
     pn = pd.read_csv(NET / "pair_nodes.csv")
-    net = Network(edges, nodes)
-    ratio = observed_peak_ratio(ROOT / "data" / "travel_times.csv", pn.pair)
+    return edges, nodes, pn, Network(edges, nodes)
 
-    # --- free-flow network times per pair -----------------------------------
+
+def calibrate_demand(net, pn, ratio, alpha, beta, iters=60, rounds=80, tol=0.02):
+    """Find one OD flow per pair so each pair's equilibrium time matches its observed 5pm ratio.
+
+    Returns (od list, calibration table, base flows x, base vehicle-hours).
+    """
     o = pn.origin_node.map(net.ids).values
     d = pn.dest_node.map(net.ids).values
     _, ff = net.all_or_nothing(net.t0.copy(), [(a, b, 0.0) for a, b in zip(o, d)])
     target = ff * ratio.values                     # 5pm time the equilibrium should reproduce
-
-    # --- calibrate OD demand so each pair's equilibrium time hits its target -
     q = np.full(len(pn), 300.0)                    # veh/h starting guess
-    for it in range(80):
+    for it in range(rounds):
         od = list(zip(o, d, q))
-        x, times, vh = net.equilibrium(od, args.alpha, args.beta)
+        x, times, vh = net.equilibrium(od, alpha, beta, iters=iters)
         gap = times / target
         # multiplicative update on demand; exponent > 1/beta because extra demand
         # spreads over alternative routes, so a pair's time responds sub-linearly
         q = q * np.clip(gap ** (-1.0), 0.5, 2.0)
-        if np.abs(gap - 1).max() < 0.02:
+        if np.abs(gap - 1).max() < tol:
             break
-    print(f"calibration: {it + 1} rounds, worst gap {np.abs(gap - 1).max():.3f}")
     od = list(zip(o, d, q))
-    x, times, vh0 = net.equilibrium(od, args.alpha, args.beta)
+    x, times, vh0 = net.equilibrium(od, alpha, beta, iters=iters)
     cal = pd.DataFrame({"pair": pn.pair, "demand_veh_per_h": q.round(0),
                         "freeflow_net_min": (ff / 60).round(2), "target_5pm_min": (target / 60).round(2),
-                        "equilibrium_min": (times / 60).round(2), "observed_ratio": ratio.values.round(3)})
-    cal.to_csv(ROOT / "results" / "braess_od_calibration.csv", index=False)
-    print("== OD calibration (5pm) ==")
-    print(cal.to_string(index=False))
-    print(f"\nbase equilibrium: total {vh0:.1f} vehicle-hours per hour of 5pm demand\n")
+                        "equilibrium_min": (times / 60).round(2), "observed_ratio": ratio.values.round(3),
+                        "calibration_rounds": it + 1})
+    return od, cal, x, vh0
 
-    # --- remove each used edge ----------------------------------------------
-    used = np.where(x > 1e-6)[0]
+
+def removal_table(net, edges, od, x, vh0, alpha, beta, candidates=None, iters=60):
+    """Remove each candidate edge (default: every edge carrying flow), re-solve, record the change."""
+    used = np.where(x > 1e-6)[0] if candidates is None else np.asarray(candidates)
     rows = []
     for e in used:
         keep = np.ones(len(net.t0), bool)
         keep[e] = False
-        res = net.equilibrium(od, args.alpha, args.beta, keep)
+        res = net.equilibrium(od, alpha, beta, keep, iters=iters)
         if res is None:
             rows.append((e, np.nan, True))
             continue
-        _, _, vh = res
-        rows.append((e, vh - vh0, False))
+        rows.append((e, res[2] - vh0, False))
     rem = pd.DataFrame(rows, columns=["edge", "delta_vehicle_hours", "disconnects"])
     rem["name"] = edges.name.values[rem.edge]
     rem["road_class"] = edges.road_class.values[rem.edge]
@@ -187,58 +181,91 @@ def main():
     rem["base_flow_veh_h"] = x[rem.edge].round(0)
     rem["base_v_over_c"] = (x[rem.edge] / net.cap[rem.edge]).round(2)
     rem["delta_pct"] = (100 * rem.delta_vehicle_hours / vh0).round(2)
-    rem = rem.sort_values("delta_vehicle_hours")
-    rem.to_csv(ROOT / "results" / "braess_removals.csv", index=False)
-    braess = rem[rem.delta_vehicle_hours < -1e-6]
-    print(f"== Removals: {len(used)} used edges tested; {len(braess)} with negative change (Braess) ==")
-    print(rem.head(args.top)[["name", "road_class", "length_m", "base_flow_veh_h", "base_v_over_c",
-                              "delta_vehicle_hours", "delta_pct", "disconnects"]].to_string(index=False))
+    return rem.sort_values("delta_vehicle_hours").reset_index(drop=True)
 
-    # --- add a lane to the most loaded edges --------------------------------
+
+def addition_table(net, edges, od, x, vh0, alpha, beta, top=25, iters=60):
+    """Add one lane to each of the `top` most loaded edges, one at a time."""
     load = x / net.cap
-    cand = np.argsort(-load)[: args.top]
     rows = []
-    for e in cand:
+    for e in np.argsort(-load)[:top]:
         saved = net.cap[e]
         net.cap[e] = saved * (edges.lanes[e] + 1) / edges.lanes[e]
-        _, _, vh = net.equilibrium(od, args.alpha, args.beta)
+        _, _, vh = net.equilibrium(od, alpha, beta, iters=iters)
         net.cap[e] = saved
         rows.append((e, edges.name[e], edges.road_class[e], edges.lanes[e], round(load[e], 2),
                      vh - vh0, round(100 * (vh - vh0) / vh0, 2)))
-    add = pd.DataFrame(rows, columns=["edge", "name", "road_class", "lanes", "base_v_over_c",
-                                      "delta_vehicle_hours", "delta_pct"]).sort_values("delta_vehicle_hours")
-    add.to_csv(ROOT / "results" / "braess_additions.csv", index=False)
-    print("\n== Additions: one extra lane on the most loaded edges ==")
-    print(add.to_string(index=False))
+    return pd.DataFrame(rows, columns=["edge", "name", "road_class", "lanes", "base_v_over_c",
+                                       "delta_vehicle_hours", "delta_pct"]).sort_values("delta_vehicle_hours")
 
-    # --- map -----------------------------------------------------------------
-    try:
-        import matplotlib
-        matplotlib.use("Agg")
-        import matplotlib.pyplot as plt
-        xy = nodes.set_index("node")[["lon", "lat"]]
-        fig, ax = plt.subplots(figsize=(9, 9), dpi=200)
-        for a, b in zip(edges.u, edges.v):
-            ax.plot([xy.lon[a], xy.lon[b]], [xy.lat[a], xy.lat[b]], color="#d1d5db", lw=0.4, zorder=1)
-        for e in used:
-            a, b = edges.u[e], edges.v[e]
-            ax.plot([xy.lon[a], xy.lon[b]], [xy.lat[a], xy.lat[b]], color="#2563eb",
-                    lw=0.5 + 3 * load[e], zorder=2)
-        for _, r in rem.head(5).iterrows():
-            e = int(r.edge); a, b = edges.u[e], edges.v[e]
-            col = "#16a34a" if r.delta_vehicle_hours < 0 else "#dc2626"
-            ax.plot([xy.lon[a], xy.lon[b]], [xy.lat[a], xy.lat[b]], color=col, lw=4, zorder=3)
-        for _, r in pn.iterrows():
-            ax.scatter(xy.lon[r.origin_node], xy.lat[r.origin_node], s=30, color="#111827", zorder=4)
-            ax.scatter(xy.lon[r.dest_node], xy.lat[r.dest_node], s=30, color="#111827", zorder=4)
-        ax.set_aspect(1 / np.cos(np.radians(42.37)))
-        ax.set_axis_off()
-        ax.set_title("5pm equilibrium flows (blue, width = v/c); green = removal helps, red = top removal hurts",
-                     fontsize=9, loc="left")
-        fig.tight_layout()
-        fig.savefig(ROOT / "results" / "braess_map.png")
-    except Exception as err:  # map is optional
-        print("map skipped:", err)
+
+def analyze(alpha=0.15, beta=3.28, cap_scale=1.0, top=25, iters=60, candidates=None):
+    """Full Step 5 run for one setting of (alpha, beta, capacity scale).
+
+    Returns dict with cal, rem, add, x, vh0, net, edges, nodes, pn.
+    `candidates` restricts the removal test to given edge indices (for sensitivity sweeps).
+    """
+    edges, nodes, pn, net = load_network()
+    net.cap *= cap_scale
+    ratio = observed_peak_ratio(ROOT / "data" / "travel_times.csv", pn.pair)
+    od, cal, x, vh0 = calibrate_demand(net, pn, ratio, alpha, beta, iters=iters)
+    rem = removal_table(net, edges, od, x, vh0, alpha, beta, candidates, iters=iters)
+    add = addition_table(net, edges, od, x, vh0, alpha, beta, top, iters=iters)
+    return dict(cal=cal, rem=rem, add=add, x=x, vh0=vh0, net=net, edges=edges, nodes=nodes, pn=pn, od=od)
+
+
+def draw_map(res, path, n_top=5, title=None):
+    """Network map: equilibrium flows in blue (width = v/c), top removals in green (helps) or red (hurts)."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    edges, nodes, pn, net, x, rem = res["edges"], res["nodes"], res["pn"], res["net"], res["x"], res["rem"]
+    load = x / net.cap
+    xy = nodes.set_index("node")[["lon", "lat"]]
+    fig, ax = plt.subplots(figsize=(9, 9), dpi=200)
+    for a, b in zip(edges.u, edges.v):
+        ax.plot([xy.lon[a], xy.lon[b]], [xy.lat[a], xy.lat[b]], color="#d1d5db", lw=0.4, zorder=1)
+    for e in np.where(x > 1e-6)[0]:
+        a, b = edges.u[e], edges.v[e]
+        ax.plot([xy.lon[a], xy.lon[b]], [xy.lat[a], xy.lat[b]], color="#2563eb", lw=0.5 + 3 * load[e], zorder=2)
+    for _, r in rem.head(n_top).iterrows():
+        e = int(r.edge); a, b = edges.u[e], edges.v[e]
+        col = "#16a34a" if r.delta_vehicle_hours < 0 else "#dc2626"
+        ax.plot([xy.lon[a], xy.lon[b]], [xy.lat[a], xy.lat[b]], color=col, lw=4, zorder=3)
+    for _, r in pn.iterrows():
+        ax.scatter(xy.lon[r.origin_node], xy.lat[r.origin_node], s=30, color="#111827", zorder=4)
+        ax.scatter(xy.lon[r.dest_node], xy.lat[r.dest_node], s=30, color="#111827", zorder=4)
+    ax.set_aspect(1 / np.cos(np.radians(42.37)))
+    ax.set_axis_off()
+    ax.set_title(title or f"5 pm equilibrium flows (blue, width = volume/capacity); green = the {n_top} "
+                 "segments whose removal most reduces total travel time; black = the 10 harvest points",
+                 fontsize=8, loc="left")
+    fig.tight_layout()
+    fig.savefig(path)
+    return fig
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--beta", type=float, default=3.28)
+    ap.add_argument("--alpha", type=float, default=0.15)
+    ap.add_argument("--cap-scale", type=float, default=1.0)
+    ap.add_argument("--top", type=int, default=25, help="edges to report / lanes to try adding")
+    args = ap.parse_args()
+    (ROOT / "results").mkdir(exist_ok=True)
+    res = analyze(args.alpha, args.beta, args.cap_scale, args.top)
+    res["cal"].to_csv(ROOT / "results" / "braess_od_calibration.csv", index=False)
+    res["rem"].to_csv(ROOT / "results" / "braess_removals.csv", index=False)
+    res["add"].to_csv(ROOT / "results" / "braess_additions.csv", index=False)
+    print("== OD calibration (5pm) ==")
+    print(res["cal"].to_string(index=False))
+    print(f"\nbase equilibrium: total {res['vh0']:.1f} vehicle-hours per hour of 5pm demand\n")
+    rem = res["rem"]
+    print(f"== Removals: {len(rem)} used edges tested; {(rem.delta_vehicle_hours < 0).sum()} with negative change (Braess) ==")
+    print(rem.head(args.top).to_string(index=False))
+    print("\n== Additions: one extra lane on the most loaded edges ==")
+    print(res["add"].to_string(index=False))
+    draw_map(res, ROOT / "results" / "braess_map.png")
     print("\nSaved results/braess_*.csv and results/braess_map.png")
 
 

@@ -1,228 +1,220 @@
 edge,delta_vehicle_hours,disconnects,name,road_class,length_m,base_flow_veh_h,base_v_over_c,delta_pct
-3049,-8.159402103969569,False,,motorway,195.3,2032.0,0.51,-0.55
-1445,-7.97600856342865,False,Charles Street,primary,15.2,1246.0,0.62,-0.54
-656,-5.669048288781369,False,Broadway,secondary,171.9,790.0,0.46,-0.38
-3515,-5.669048288664953,False,Broadway,secondary,11.1,790.0,0.62,-0.38
-3516,-5.669048288664953,False,Broadway,secondary,339.3,790.0,0.62,-0.38
-3251,-5.333068448755057,False,Massachusetts Avenue,primary,179.7,136.0,0.07,-0.36
-399,-5.33306844874005,False,Beech Street,secondary,9.9,136.0,0.16,-0.36
-3505,-5.33306844836352,False,Massachusetts Avenue,primary,1218.8,136.0,0.07,-0.36
-706,-5.333068448299855,False,Massachusetts Avenue,primary,213.9,136.0,0.05,-0.36
-2774,-2.323629060591429,False,Broadway,primary,65.8,692.0,0.35,-0.16
-662,-2.214431810940141,False,Broadway,secondary,177.4,790.0,0.62,-0.15
-400,-1.4877927919476406,False,Beech Street,secondary,208.4,474.0,0.56,-0.1
-614,-0.8716726812419893,False,Broadway,secondary,86.8,790.0,0.93,-0.06
-524,-0.42840015870729076,False,Broadway,secondary,737.3,790.0,0.93,-0.03
-562,-0.2501040836859829,False,Broadway,secondary,312.2,790.0,0.93,-0.02
-1755,-0.1818603867541242,False,Boylston Street,primary,19.4,890.0,0.45,-0.01
-556,-0.11908250119381592,False,Broadway,secondary,180.5,790.0,0.93,-0.01
-1288,0.12428141025020523,False,,motorway,145.4,1935.0,0.97,0.01
-1447,0.2049871989474923,False,Cambridge Street,primary,54.2,792.0,0.4,0.01
-2601,0.21979992316914831,False,,secondary,57.4,375.0,0.44,0.01
-2776,0.22091267662472092,False,Broadway,primary,292.5,790.0,0.39,0.01
-1475,0.30030812191102996,False,Storrow Drive,motorway,218.2,1039.0,0.26,0.02
-486,0.32947646768002414,False,Eliot Street,primary,24.2,2032.0,1.02,0.02
-2773,0.37327487426341577,False,Main Street,primary,68.1,97.0,0.1,0.03
-2815,0.6941995393497109,False,Cambridgepark Drive,secondary,34.8,1307.0,0.77,0.05
-2942,0.9376644989797569,False,,secondary,37.9,474.0,0.56,0.06
-3719,1.0062121301662046,False,Monsignor O'Brien Highway,trunk,9.6,171.0,0.05,0.07
-571,1.130686272269486,False,Broadway,secondary,340.4,790.0,0.62,0.08
-323,1.2981654616621654,False,Massachusetts Avenue,primary,77.0,511.0,0.17,0.09
-49,1.520161576622968,False,McGrath Highway,primary,33.2,171.0,0.09,0.1
-449,1.5845612320133569,False,Broadway,primary,159.8,790.0,0.39,0.11
-2778,1.5845612320820237,False,Broadway,primary,182.3,790.0,0.79,0.11
-3686,1.9185165781198066,False,,trunk,48.7,1106.0,0.69,0.13
-3184,2.128284918033387,False,McGrath Highway,primary,322.1,171.0,0.09,0.14
-350,2.1282849182462087,False,Kirkland Street,secondary,659.8,171.0,0.2,0.14
-3750,2.128284918291911,False,Washington Street,secondary,592.2,171.0,0.13,0.14
-3713,2.128284918291911,False,McGrath Highway,trunk,318.7,171.0,0.04,0.14
-3720,2.128284918291911,False,Monsignor O'Brien Highway,trunk,128.0,171.0,0.04,0.14
-2404,2.128284918461304,False,McGrath Highway,trunk,290.3,171.0,0.04,0.14
-2602,2.128284918461304,False,Quincy Street,secondary,88.6,171.0,0.13,0.14
-3245,2.128284918528152,False,Washington Street,secondary,55.3,171.0,0.1,0.14
-3489,2.128284918780764,False,Monsignor O'Brien Highway,trunk,138.7,171.0,0.04,0.14
-3485,2.128284918780764,False,Monsignor O'Brien Highway,trunk,62.3,171.0,0.04,0.14
-174,2.128284918835334,False,Somerville Avenue,primary,450.5,171.0,0.11,0.14
-63,2.128284918895133,False,Washington Street,secondary,198.3,171.0,0.2,0.14
-44,2.128284918895133,False,Union Square,primary,57.0,171.0,0.11,0.14
-99,2.128284918895133,False,Somerville Avenue,primary,144.3,171.0,0.11,0.14
-704,2.1282849189676654,False,Monsignor O'Brien Highway,trunk,68.4,171.0,0.04,0.14
-290,2.128284919097723,False,Quincy Street,secondary,42.2,171.0,0.2,0.14
-1664,2.532043395947312,False,Storrow Drive,motorway,373.8,149.0,0.04,0.17
-3631,2.5320433960948776,False,Storrow Drive,motorway,70.6,149.0,0.02,0.17
-1494,2.5320433963529467,False,Storrow Drive,trunk,218.4,149.0,0.03,0.17
-1273,2.5320433966721794,False,,trunk,187.1,149.0,0.05,0.17
-2648,3.160028010257065,False,Lomasney Way,primary,161.4,171.0,0.06,0.21
-2949,3.1600280103930345,False,Staniford Street,primary,297.5,171.0,0.09,0.21
-2892,3.160028010519909,False,Staniford Street,primary,13.5,171.0,0.09,0.21
-3522,3.160028010754786,False,Monsignor O'Brien Highway,trunk,181.0,171.0,0.04,0.21
-3619,3.1600280108227707,False,Staniford Street,primary,24.0,171.0,0.09,0.21
-3620,3.1600280108227707,False,Lomasney Way,primary,13.1,171.0,0.06,0.21
-370,3.1600280109778396,False,Charles River Dam Road,trunk,323.9,171.0,0.03,0.21
-3222,3.1600280110312724,False,Charles River Dam Road,trunk,50.7,171.0,0.05,0.21
-3220,3.1600280110312724,False,Charles River Dam Road,trunk,15.1,171.0,0.05,0.21
-3234,3.1600280110312724,False,Charles River Dam Road,trunk,168.0,171.0,0.04,0.21
-3382,3.1600280110342283,False,Staniford Street,primary,10.4,171.0,0.09,0.21
-568,3.1600280110460517,False,Monsignor O'Brien Highway,trunk,48.7,171.0,0.03,0.21
-1541,3.160028011660188,False,Martha Road,secondary,265.6,171.0,0.1,0.21
-279,3.591299157022604,False,Main Street,primary,134.8,924.0,0.92,0.24
-3308,4.073111554849902,False,Beacon Street,primary,34.5,1395.0,0.93,0.28
-1758,4.073111555436981,False,Charles Street,primary,530.4,1395.0,0.46,0.28
-657,4.148754392906085,False,Cambridge Street,secondary,156.4,873.0,0.51,0.28
-360,4.695820702962237,False,Rindge Avenue,tertiary,11.0,1307.0,1.87,0.32
-292,4.721701357703068,False,Cambridge Street,secondary,1079.0,702.0,0.55,0.32
-1519,5.118898752258929,False,Massachusetts Turnpike,motorway,1569.8,1935.0,0.32,0.35
-1518,5.118898752258929,False,,motorway,155.7,1935.0,0.48,0.35
-3392,5.118898752353061,False,Kneeland Street,primary,80.4,1935.0,0.97,0.35
-1696,5.1188987526020355,False,,motorway,281.9,1935.0,0.48,0.35
-1693,5.1188987526020355,False,,motorway,241.6,1935.0,0.97,0.35
-3008,5.1188987526318215,False,Kneeland Street,primary,5.8,1935.0,0.97,0.35
-803,5.118898752753239,False,Kneeland Street,primary,70.0,1935.0,0.77,0.35
-937,5.118898752753239,False,Kneeland Street,primary,49.3,1935.0,0.97,0.35
-924,5.118898752753239,False,Kneeland Street,primary,29.9,1935.0,0.97,0.35
-1878,5.118898753419671,False,Kneeland Street,primary,71.0,1935.0,0.97,0.35
-1770,5.118898753419671,False,Kneeland Street,primary,53.7,1935.0,0.97,0.35
-853,5.118898753748908,False,Kneeland Street,primary,44.2,1935.0,0.97,0.35
-849,5.118898753748908,False,Kneeland Street,primary,110.8,1935.0,0.97,0.35
-743,5.3551310859902514,False,Soldiers Field Frontage Road Eastbound,primary,40.5,2974.0,0.99,0.36
-1663,5.3612506153378945,False,,motorway,251.7,890.0,0.45,0.36
-832,5.361250615520248,False,Boylston Street,primary,162.5,890.0,0.45,0.36
-872,5.361250615520248,False,Arlington Street,primary,96.0,890.0,0.3,0.36
-1407,5.361250615581866,False,Boylston Street,primary,241.7,890.0,0.45,0.36
-1368,5.361250615581866,False,Arlington Street,primary,35.9,890.0,0.45,0.36
-2750,5.361250616045936,False,Arlington Street,primary,166.4,890.0,0.3,0.36
-2743,5.361250616045936,False,,motorway,52.6,890.0,0.15,0.36
-3335,5.361250616059124,False,Beacon Street,primary,28.6,890.0,0.89,0.36
-3470,5.361250616373127,False,Boylston Street,primary,253.8,890.0,0.45,0.36
-1812,5.361250616881534,False,Arlington Street,primary,40.9,890.0,0.3,0.36
-1820,5.361250616881534,False,Arlington Street,primary,93.7,890.0,0.3,0.36
-587,5.366150715738513,False,Main Street,primary,253.8,924.0,0.92,0.36
-318,5.3661507157423785,False,Main Street,primary,221.6,924.0,0.92,0.36
-684,5.3661507162760245,False,Sidney Street Extension,primary,52.6,924.0,0.62,0.36
-1289,5.485839156315933,False,Soldiers Field Frontage Road Eastbound,primary,81.6,1039.0,0.26,0.37
-1511,5.485839156714974,False,,motorway,244.6,1039.0,0.26,0.37
-3047,5.883604984141357,False,Soldiers Field Road,motorway,431.7,2032.0,0.34,0.4
-1355,5.883604984375097,False,North Harvard Street,primary,25.7,2032.0,2.03,0.4
-1173,5.883604984512658,False,,motorway,176.5,2032.0,1.02,0.4
-210,5.883604984803469,False,John F. Kennedy Street,primary,177.7,2032.0,1.35,0.4
-688,6.404773703418641,False,Main Street,primary,259.7,924.0,0.92,0.43
-3270,6.44994303849694,False,Main Street,primary,143.8,924.0,0.92,0.44
-201,6.599889652048205,False,Main Street,primary,169.9,924.0,0.62,0.45
-135,6.789048956767601,False,Kirkland Street,tertiary,1250.7,375.0,0.54,0.46
-3400,7.7927425339332785,False,Alewife Brook Parkway,trunk,11.1,1106.0,0.28,0.53
-434,8.393580288842031,False,Memorial Drive,trunk,15.6,896.0,0.56,0.57
-404,8.393580288842031,False,Massachusetts Avenue,primary,118.7,896.0,0.45,0.57
-408,8.393580288842031,False,Massachusetts Avenue,primary,172.0,896.0,0.6,0.57
-548,8.393580289121928,False,Memorial Drive,trunk,287.7,896.0,0.28,0.57
-551,8.393580289121928,False,Memorial Drive,trunk,22.3,896.0,0.56,0.57
-2732,8.393580289138072,False,Massachusetts Avenue,primary,10.3,896.0,0.45,0.57
-190,8.393580289156034,False,Massachusetts Avenue,primary,314.8,896.0,0.6,0.57
-3708,8.393580289393185,False,Memorial Drive,trunk,305.1,896.0,0.19,0.57
-3629,8.393580289393185,False,Memorial Drive,trunk,341.6,896.0,0.56,0.57
-2962,8.393580289519832,False,,trunk,212.8,896.0,0.56,0.57
-682,8.393580289588044,False,Massachusetts Avenue,primary,208.0,896.0,0.6,0.57
-3534,8.393580289691727,False,Massachusetts Avenue,primary,49.8,896.0,0.45,0.57
-3537,8.393580289691727,False,Massachusetts Avenue,primary,20.9,896.0,0.45,0.57
-2981,9.056882883098979,False,Storrow Drive,motorway,573.2,1039.0,0.26,0.61
-3376,9.297263844882764,False,Main Street,primary,107.6,450.0,0.45,0.63
-3428,9.679775927263563,False,Cambridge Street,primary,46.9,702.0,0.35,0.65
-2885,10.436665341757134,False,Cambridge Street,primary,68.6,792.0,0.26,0.71
-2899,10.436665342072956,False,Cambridge Street,primary,469.4,792.0,0.26,0.71
-3175,10.634007121856484,False,Main Street,primary,36.5,1142.0,1.14,0.72
-12,11.84064098835438,False,Cutter Avenue,secondary,151.0,474.0,0.56,0.8
-602,12.151967150130758,False,Massachusetts Avenue,primary,147.7,1016.0,0.68,0.82
-325,12.151967150370638,False,Massachusetts Avenue,primary,31.2,1016.0,0.68,0.82
-753,12.279836884304814,False,Park Street,primary,167.9,1395.0,1.39,0.83
-3560,12.402566728403826,False,Mount Auburn Street,primary,60.5,1016.0,0.51,0.84
-268,12.402566728623697,False,Massachusetts Avenue,primary,663.8,1016.0,0.68,0.84
-1768,12.813667630310192,False,Beacon Street,primary,504.9,1395.0,0.93,0.87
-3167,13.379423999810115,False,Mount Auburn Street,primary,18.1,1016.0,0.51,0.91
-436,13.379424000026802,False,Mount Auburn Street,primary,255.9,1016.0,0.34,0.91
-2945,13.429379838395107,False,Highland Avenue,secondary,243.3,474.0,0.28,0.91
-14,15.126334894033334,False,Cutter Avenue,secondary,35.0,474.0,0.28,1.02
-165,15.12633489440941,False,Elm Street,secondary,294.3,474.0,0.56,1.02
-1183,15.259018809607142,False,Massachusetts Turnpike,motorway,3305.7,1935.0,0.24,1.03
-3367,15.2590188096558,False,,motorway,173.3,1935.0,0.97,1.03
-3674,15.259018810588714,False,,motorway,258.5,1935.0,0.48,1.03
-1527,15.259018810726275,False,,motorway,313.4,1935.0,0.97,1.03
-1637,15.259018810726275,False,,motorway,143.3,1935.0,0.48,1.03
-3012,15.629572671321739,False,Washington Street,primary,167.7,1935.0,0.97,1.06
-3524,17.45768476384069,False,,primary,47.9,1959.0,0.98,1.18
-565,18.413674266648286,False,Alewife Brook Parkway,trunk,36.4,1307.0,0.33,1.25
-3188,18.413674267148963,False,Alewife Brook Parkway,trunk,26.4,1307.0,0.41,1.25
-364,18.413674267161014,False,Rindge Avenue,tertiary,494.4,1307.0,1.24,1.25
-320,18.41367426733541,False,Rindge Avenue,tertiary,599.8,1307.0,1.24,1.25
-675,18.41367426754664,False,Rindge Avenue,tertiary,170.1,1307.0,1.87,1.25
-2880,18.41367426781676,False,Rindge Avenue,tertiary,32.5,1307.0,0.93,1.25
-2812,18.41367426781676,False,Alewife Brook Parkway,trunk,9.1,1307.0,0.41,1.25
-2991,19.758196319344734,False,Main Street,primary,303.8,1142.0,1.14,1.34
-435,19.787738978841162,False,DeWolfe Street,tertiary,237.9,942.0,0.67,1.34
-1666,20.220784911542978,False,Storrow Drive,motorway,344.6,1039.0,0.26,1.37
-3079,20.42720736744741,False,Cambridge Street,primary,69.4,962.0,0.48,1.38
-287,20.836134778418,False,Cambridge Street,secondary,31.9,375.0,0.22,1.41
-289,20.836134778418,False,Cambridge Street,secondary,36.4,375.0,0.22,1.41
-55,20.836134778458927,False,Beacon Street,primary,90.1,375.0,0.25,1.41
-253,20.836134778639007,False,Somerville Avenue,primary,302.2,375.0,0.38,1.41
-2603,20.836134779052372,False,Cambridge Street,secondary,355.5,375.0,0.15,1.41
-351,20.836134779541908,False,Quincy Street,secondary,88.6,375.0,0.29,1.41
-1050,20.934975014616157,False,Western Avenue,primary,28.5,942.0,0.31,1.42
-2642,20.934975015000646,False,Western Avenue,primary,145.4,942.0,0.31,1.42
-1474,21.00754107966509,False,Storrow Drive,motorway,119.6,1039.0,0.26,1.42
-1472,21.00754107966509,False,Storrow Drive,motorway,995.3,1039.0,0.26,1.42
-1176,21.007541079854946,False,Storrow Drive,motorway,649.4,1039.0,0.17,1.42
-1281,21.007541079854946,False,Soldiers Field Road,motorway,1197.8,1039.0,0.26,1.42
-2896,21.515007962175105,False,Cambridge Street,primary,133.5,962.0,0.32,1.46
-214,22.056402369832313,False,Memorial Drive,trunk,562.4,942.0,0.29,1.49
-2772,24.12500527130237,False,Main Street,trunk,736.4,2038.0,0.42,1.63
-584,25.488459386752766,False,Massachusetts Avenue,primary,186.2,1819.0,1.21,1.72
-590,25.488459386752766,False,Massachusetts Avenue,primary,125.3,1819.0,1.21,1.72
-231,25.48845938677755,False,Massachusetts Avenue,primary,152.3,1819.0,1.21,1.72
-1760,29.03511092816234,False,Tremont Street,primary,128.2,962.0,0.32,1.96
-1343,29.035110928223276,False,Cambridge Street,primary,255.1,962.0,0.48,1.96
-1247,29.96372071408723,False,Tremont Street,primary,95.4,962.0,0.48,2.03
-1278,29.963720714461942,False,Tremont Street,primary,112.6,962.0,0.48,2.03
-526,30.07043884753989,False,John F. Kennedy Street,primary,210.1,2032.0,1.35,2.03
-3152,30.070438847724063,False,Eliot Street,primary,50.6,2032.0,1.02,2.03
-3471,30.070438847903006,False,Eliot Street,primary,118.1,2032.0,1.35,2.03
-737,31.84031372835875,False,Soldiers Field Frontage Road Eastbound,primary,239.7,2974.0,0.99,2.15
-468,31.91266293962417,False,Massachusetts Avenue,primary,113.6,511.0,0.26,2.16
-470,31.91266293962417,False,Brattle Street,primary,87.6,511.0,0.26,2.16
-3381,37.91114272355412,False,Massachusetts Avenue,primary,15.5,511.0,0.26,2.57
-324,37.91114272358254,False,Massachusetts Avenue,primary,33.7,511.0,0.17,2.57
-255,55.661499810853684,False,Massachusetts Avenue,primary,81.3,1106.0,0.55,3.77
-237,55.661499811846625,False,Massachusetts Avenue,primary,53.0,1106.0,0.55,3.77
-240,55.661499811846625,False,Massachusetts Avenue,primary,419.1,1106.0,0.55,3.77
-361,55.661499812669945,False,Massachusetts Avenue,primary,187.6,1106.0,0.55,3.77
-3379,56.15605733602047,False,Massachusetts Avenue,primary,19.8,1951.0,1.95,3.8
-3019,56.15605733654729,False,Massachusetts Avenue,primary,128.3,1951.0,0.98,3.8
-286,57.53407563608948,False,Massachusetts Avenue,primary,63.6,1951.0,0.98,3.89
-3056,57.63463060487197,False,Alewife Brook Parkway,trunk,104.0,1106.0,0.35,3.9
-248,57.634630605089114,False,Massachusetts Avenue,primary,419.5,1106.0,0.37,3.9
-333,57.63463060513004,False,Alewife Brook Parkway,trunk,81.2,1106.0,0.35,3.9
-3401,57.63463060543677,False,Alewife Brook Parkway,trunk,484.5,1106.0,0.35,3.9
-3683,57.634630605666416,False,Alewife Brook Parkway,trunk,26.3,1106.0,0.35,3.9
-604,57.63463060600975,False,Alewife Brook Parkway,trunk,63.2,1106.0,0.35,3.9
-2807,57.634630606014525,False,Alewife Brook Parkway,trunk,209.2,1106.0,0.69,3.9
-555,57.63463060602953,False,Massachusetts Avenue,primary,145.0,1106.0,0.37,3.9
-861,59.759943662592605,False,Temple Place,secondary,371.5,2825.0,1.66,4.04
-1268,59.7599436627072,False,Washington Street,primary,95.3,2825.0,1.41,4.04
-3523,65.88446317827834,False,Eliot Street,primary,61.2,2032.0,1.02,4.46
-514,71.8428155545032,False,Mount Auburn Street,primary,54.6,1959.0,0.98,4.86
-223,81.25255312868808,False,Mount Auburn Street,primary,84.3,1959.0,0.98,5.5
-2953,81.56684359796463,False,Mount Auburn Street,primary,284.8,1959.0,0.98,5.52
-3378,83.7367308430064,False,Massachusetts Avenue,primary,1320.2,1951.0,0.65,5.67
-712,99.2069800468928,False,Massachusetts Avenue,primary,199.5,2412.0,1.21,6.71
-3020,102.43384633525943,False,Cambridge Street,secondary,230.2,1663.0,0.98,6.93
-2803,119.46686218254081,False,Somerville Avenue,primary,38.5,1951.0,0.98,8.08
-566,133.06668530409524,False,Cambridgepark Drive,secondary,106.4,2412.0,1.42,9.0
-2804,133.0666853041455,False,Cambridgepark Drive,secondary,7.6,2412.0,1.42,9.0
-401,187.95395186453175,False,Massachusetts Avenue,primary,220.0,2412.0,0.8,12.72
-794,362.47830315022725,False,Tremont Street,primary,120.3,2357.0,0.59,24.52
-469,426.1720630638597,False,Brattle Street,primary,24.8,3614.0,3.61,28.83
-659,426.1720630645111,False,Brattle Street,primary,87.6,3614.0,1.81,28.83
-3210,445.3722173916508,False,Peabody Street,primary,85.2,3614.0,1.81,30.13
-252,459.4786660353566,False,Somerville Avenue,primary,48.0,3022.0,3.02,31.09
-3777,459.4786660353941,False,Massachusetts Avenue,primary,213.2,3022.0,1.51,31.09
-315,505.1304937129762,False,Peabody Street,primary,27.5,3614.0,1.2,34.18
-658,1472.1215129165507,False,Brattle Street,primary,119.6,3990.0,2.0,99.6
-782,,True,Tremont Street,primary,278.3,5182.0,1.73,
+1445,-9.577802634218415,False,Charles Street,primary,15.2,1380.0,0.69,-0.65
+656,-7.2110117864938275,False,Broadway,secondary,171.9,782.0,0.46,-0.49
+3515,-7.2110117864938275,False,Broadway,secondary,11.1,782.0,0.61,-0.49
+3516,-7.2110117864938275,False,Broadway,secondary,339.3,782.0,0.61,-0.49
+3049,-7.058598753997785,False,,motorway,195.3,2016.0,0.5,-0.48
+524,-2.4567991506619364,False,Broadway,secondary,737.3,782.0,0.92,-0.17
+662,-1.9465499780239952,False,Broadway,secondary,177.4,782.0,0.61,-0.13
+400,-1.3116679158595161,False,Beech Street,secondary,208.4,544.0,0.64,-0.09
+2774,-0.5538744431889882,False,Broadway,primary,65.8,650.0,0.32,-0.04
+614,-0.061980855284900827,False,Broadway,secondary,86.8,782.0,0.92,-0.0
+1755,0.15970622860481853,False,Boylston Street,primary,19.4,937.0,0.47,0.01
+562,0.21599369727277917,False,Broadway,secondary,312.2,782.0,0.92,0.01
+2601,0.30424563434439733,False,,secondary,57.4,393.0,0.46,0.02
+1475,0.4267403625726729,False,Storrow Drive,motorway,218.2,937.0,0.23,0.03
+3719,0.6482277843542761,False,Monsignor O'Brien Highway,trunk,9.6,183.0,0.06,0.04
+2776,0.7749523673458043,False,Broadway,primary,292.5,782.0,0.39,0.05
+49,0.7912149306991978,False,McGrath Highway,primary,33.2,183.0,0.09,0.05
+1447,0.8118834763586165,False,Cambridge Street,primary,54.2,713.0,0.36,0.06
+704,0.9559334227269574,False,Monsignor O'Brien Highway,trunk,68.4,183.0,0.04,0.07
+3485,0.9559334227269574,False,Monsignor O'Brien Highway,trunk,62.3,183.0,0.04,0.07
+3750,0.9559334227269574,False,Washington Street,secondary,592.2,183.0,0.14,0.07
+3720,0.9559334227269574,False,Monsignor O'Brien Highway,trunk,128.0,183.0,0.04,0.07
+3713,0.9559334227269574,False,McGrath Highway,trunk,318.7,183.0,0.04,0.07
+3489,0.9559334227269574,False,Monsignor O'Brien Highway,trunk,138.7,183.0,0.04,0.07
+2404,0.9559334227269574,False,McGrath Highway,trunk,290.3,183.0,0.04,0.07
+290,0.9559334227269574,False,Quincy Street,secondary,42.2,183.0,0.22,0.07
+3245,0.9559334227269574,False,Washington Street,secondary,55.3,183.0,0.11,0.07
+350,0.9559334227269574,False,Kirkland Street,secondary,659.8,183.0,0.22,0.07
+174,0.9559334227269574,False,Somerville Avenue,primary,450.5,183.0,0.12,0.07
+44,0.9559334227269574,False,Union Square,primary,57.0,183.0,0.12,0.07
+99,0.9559334227269574,False,Somerville Avenue,primary,144.3,183.0,0.12,0.07
+63,0.9559334227269574,False,Washington Street,secondary,198.3,183.0,0.22,0.07
+2602,0.9559334227269574,False,Quincy Street,secondary,88.6,183.0,0.14,0.07
+3184,0.9559334227269574,False,McGrath Highway,primary,322.1,183.0,0.09,0.07
+323,0.9953981042647229,False,Massachusetts Avenue,primary,77.0,393.0,0.13,0.07
+1288,1.0595371467040877,False,,motorway,145.4,1937.0,0.97,0.07
+2942,1.0890720745178442,False,,secondary,37.9,544.0,0.64,0.07
+2815,1.1000140752898915,False,Cambridgepark Drive,secondary,34.8,1308.0,0.77,0.08
+556,1.1985591527454744,False,Broadway,secondary,180.5,782.0,0.92,0.08
+2773,1.251914551464779,False,Main Street,primary,68.1,133.0,0.13,0.09
+3620,1.349818169304399,False,Lomasney Way,primary,13.1,183.0,0.06,0.09
+3619,1.349818169304399,False,Staniford Street,primary,24.0,183.0,0.09,0.09
+3522,1.349818169304399,False,Monsignor O'Brien Highway,trunk,181.0,183.0,0.04,0.09
+3220,1.349818169304399,False,Charles River Dam Road,trunk,15.1,183.0,0.06,0.09
+2892,1.349818169304399,False,Staniford Street,primary,13.5,183.0,0.09,0.09
+2949,1.349818169304399,False,Staniford Street,primary,297.5,183.0,0.09,0.09
+3382,1.349818169304399,False,Staniford Street,primary,10.4,183.0,0.09,0.09
+3234,1.349818169304399,False,Charles River Dam Road,trunk,168.0,183.0,0.04,0.09
+3222,1.349818169304399,False,Charles River Dam Road,trunk,50.7,183.0,0.06,0.09
+370,1.349818169304399,False,Charles River Dam Road,trunk,323.9,183.0,0.03,0.09
+568,1.349818169304399,False,Monsignor O'Brien Highway,trunk,48.7,183.0,0.03,0.09
+2648,1.349818169304399,False,Lomasney Way,primary,161.4,183.0,0.06,0.09
+1541,1.349818169304399,False,Martha Road,secondary,265.6,183.0,0.11,0.09
+449,1.5042800287101272,False,Broadway,primary,159.8,782.0,0.39,0.1
+2778,1.5042800287101272,False,Broadway,primary,182.3,782.0,0.78,0.1
+3308,1.9553426806028256,False,Beacon Street,primary,34.5,1380.0,0.92,0.13
+1758,1.9553426806028256,False,Charles Street,primary,530.4,1380.0,0.46,0.13
+2750,2.3869771144270544,False,Arlington Street,primary,166.4,937.0,0.31,0.16
+832,2.3869771144270544,False,Boylston Street,primary,162.5,937.0,0.47,0.16
+1368,2.3869771144270544,False,Arlington Street,primary,35.9,937.0,0.47,0.16
+1407,2.3869771144270544,False,Boylston Street,primary,241.7,937.0,0.47,0.16
+872,2.3869771144270544,False,Arlington Street,primary,96.0,937.0,0.31,0.16
+1663,2.3869771144270544,False,,motorway,251.7,937.0,0.47,0.16
+1812,2.3869771144270544,False,Arlington Street,primary,40.9,937.0,0.31,0.16
+3335,2.3869771144270544,False,Beacon Street,primary,28.6,937.0,0.94,0.16
+1820,2.3869771144270544,False,Arlington Street,primary,93.7,937.0,0.31,0.16
+2743,2.3869771144270544,False,,motorway,52.6,937.0,0.16,0.16
+3470,2.3869771144270544,False,Boylston Street,primary,253.8,937.0,0.47,0.16
+571,2.3924789498507835,False,Broadway,secondary,340.4,782.0,0.61,0.16
+3686,2.4187989391102747,False,,trunk,48.7,1150.0,0.72,0.17
+486,2.5721316107144503,False,Eliot Street,primary,24.2,2016.0,1.01,0.18
+657,2.7407467403199917,False,Cambridge Street,secondary,156.4,884.0,0.52,0.19
+1511,2.9936470608756736,False,,motorway,244.6,937.0,0.23,0.2
+1289,2.9936470608756736,False,Soldiers Field Frontage Road Eastbound,primary,81.6,937.0,0.23,0.2
+279,3.6231320672868605,False,Main Street,primary,134.8,908.0,0.91,0.25
+292,4.709716666097165,False,Cambridge Street,secondary,1079.0,701.0,0.55,0.32
+587,4.730921382464203,False,Main Street,primary,253.8,908.0,0.91,0.32
+318,4.730921382464203,False,Main Street,primary,221.6,908.0,0.91,0.32
+684,4.730921382464203,False,Sidney Street Extension,primary,52.6,908.0,0.61,0.32
+1518,6.010785051536004,False,,motorway,155.7,1937.0,0.48,0.41
+849,6.010785051536004,False,Kneeland Street,primary,110.8,1937.0,0.97,0.41
+853,6.010785051536004,False,Kneeland Street,primary,44.2,1937.0,0.97,0.41
+924,6.010785051536004,False,Kneeland Street,primary,29.9,1937.0,0.97,0.41
+803,6.010785051536004,False,Kneeland Street,primary,70.0,1937.0,0.77,0.41
+937,6.010785051536004,False,Kneeland Street,primary,49.3,1937.0,0.97,0.41
+1519,6.010785051536004,False,Massachusetts Turnpike,motorway,1569.8,1937.0,0.32,0.41
+1770,6.010785051536004,False,Kneeland Street,primary,53.7,1937.0,0.97,0.41
+3008,6.010785051536004,False,Kneeland Street,primary,5.8,1937.0,0.97,0.41
+1878,6.010785051536004,False,Kneeland Street,primary,71.0,1937.0,0.97,0.41
+3392,6.010785051536004,False,Kneeland Street,primary,80.4,1937.0,0.97,0.41
+1693,6.010785051536004,False,,motorway,241.6,1937.0,0.97,0.41
+1696,6.010785051536004,False,,motorway,281.9,1937.0,0.48,0.41
+2981,6.17800598689405,False,Storrow Drive,motorway,573.2,937.0,0.23,0.42
+360,6.451694361767977,False,Rindge Avenue,tertiary,11.0,1308.0,1.87,0.44
+743,6.79155111180512,False,Soldiers Field Frontage Road Eastbound,primary,40.5,2874.0,0.96,0.46
+688,7.061444779976682,False,Main Street,primary,259.7,908.0,0.91,0.48
+3047,7.076662206055062,False,Soldiers Field Road,motorway,431.7,2016.0,0.34,0.48
+1173,7.076662206055062,False,,motorway,176.5,2016.0,1.01,0.48
+1355,7.076662206055062,False,North Harvard Street,primary,25.7,2016.0,2.02,0.48
+210,7.076662206055062,False,John F. Kennedy Street,primary,177.7,2016.0,1.34,0.48
+3270,7.354909227447479,False,Main Street,primary,143.8,908.0,0.91,0.5
+3400,7.782699927342264,False,Alewife Brook Parkway,trunk,11.1,1150.0,0.29,0.53
+201,7.936802829140561,False,Main Street,primary,169.9,908.0,0.61,0.54
+2899,8.018897790225765,False,Cambridge Street,primary,469.4,713.0,0.24,0.55
+2885,8.018897790225765,False,Cambridge Street,primary,68.6,713.0,0.24,0.55
+135,8.173083007944797,False,Kirkland Street,tertiary,1250.7,393.0,0.56,0.56
+3708,8.560199782655445,False,Memorial Drive,trunk,305.1,945.0,0.2,0.58
+2962,8.560199782655445,False,,trunk,212.8,945.0,0.59,0.58
+2732,8.560199782655445,False,Massachusetts Avenue,primary,10.3,945.0,0.47,0.58
+3537,8.560199782655445,False,Massachusetts Avenue,primary,20.9,945.0,0.47,0.58
+3629,8.560199782655445,False,Memorial Drive,trunk,341.6,945.0,0.59,0.58
+3534,8.560199782655445,False,Massachusetts Avenue,primary,49.8,945.0,0.47,0.58
+682,8.560199782655445,False,Massachusetts Avenue,primary,208.0,945.0,0.63,0.58
+434,8.560199782655445,False,Memorial Drive,trunk,15.6,945.0,0.59,0.58
+408,8.560199782655445,False,Massachusetts Avenue,primary,172.0,945.0,0.63,0.58
+404,8.560199782655445,False,Massachusetts Avenue,primary,118.7,945.0,0.47,0.58
+190,8.560199782655445,False,Massachusetts Avenue,primary,314.8,945.0,0.63,0.58
+548,8.560199782655445,False,Memorial Drive,trunk,287.7,945.0,0.3,0.58
+551,8.560199782655445,False,Memorial Drive,trunk,22.3,945.0,0.59,0.58
+753,9.382193419570513,False,Park Street,primary,167.9,1380.0,1.38,0.64
+1768,9.382193419570513,False,Beacon Street,primary,504.9,1380.0,0.92,0.64
+3376,10.396690402940521,False,Main Street,primary,107.6,498.0,0.5,0.71
+3560,11.253714811462487,False,Mount Auburn Street,primary,60.5,1054.0,0.53,0.77
+268,11.253714811462487,False,Massachusetts Avenue,primary,663.8,1054.0,0.7,0.77
+325,11.375119368569813,False,Massachusetts Avenue,primary,31.2,1054.0,0.7,0.78
+602,11.375119368569813,False,Massachusetts Avenue,primary,147.7,1054.0,0.7,0.78
+3175,12.022141169399674,False,Main Street,primary,36.5,1148.0,1.15,0.82
+3428,12.15076591074262,False,Cambridge Street,primary,46.9,701.0,0.35,0.83
+3167,12.917994041552447,False,Mount Auburn Street,primary,18.1,1054.0,0.53,0.88
+436,12.917994041552447,False,Mount Auburn Street,primary,255.9,1054.0,0.35,0.88
+3012,14.422400809849023,False,Washington Street,primary,167.7,1937.0,0.97,0.98
+3524,15.474080544867093,False,,primary,47.9,1912.0,0.96,1.06
+2945,15.750770820002344,False,Highland Avenue,secondary,243.3,544.0,0.32,1.08
+1637,16.477469532226905,False,,motorway,143.3,1937.0,0.48,1.12
+1183,16.477469532226905,False,Massachusetts Turnpike,motorway,3305.7,1937.0,0.24,1.12
+1527,16.477469532226905,False,,motorway,313.4,1937.0,0.97,1.12
+3367,16.477469532226905,False,,motorway,173.3,1937.0,0.97,1.12
+3674,16.477469532226905,False,,motorway,258.5,1937.0,0.48,1.12
+1666,16.74108951733865,False,Storrow Drive,motorway,344.6,937.0,0.23,1.14
+1472,16.74108951733865,False,Storrow Drive,motorway,995.3,937.0,0.23,1.14
+1474,16.74108951733865,False,Storrow Drive,motorway,119.6,937.0,0.23,1.14
+1281,16.74108951733865,False,Soldiers Field Road,motorway,1197.8,937.0,0.23,1.14
+1176,16.74108951733865,False,Storrow Drive,motorway,649.4,937.0,0.16,1.14
+3079,17.59676483472299,False,Cambridge Street,primary,69.4,896.0,0.45,1.2
+435,18.00965660824022,False,DeWolfe Street,tertiary,237.9,858.0,0.61,1.23
+14,18.417873368929577,False,Cutter Avenue,secondary,35.0,544.0,0.32,1.26
+165,18.417873368929577,False,Elm Street,secondary,294.3,544.0,0.64,1.26
+12,18.87806999931945,False,Cutter Avenue,secondary,151.0,544.0,0.64,1.29
+1050,18.896036229313722,False,Western Avenue,primary,28.5,858.0,0.29,1.29
+2642,18.896036229313722,False,Western Avenue,primary,145.4,858.0,0.29,1.29
+214,18.896036229313722,False,Memorial Drive,trunk,562.4,858.0,0.27,1.29
+2896,19.310917107223077,False,Cambridge Street,primary,133.5,896.0,0.3,1.32
+565,20.294503756825634,False,Alewife Brook Parkway,trunk,36.4,1308.0,0.33,1.39
+320,20.294503756825634,False,Rindge Avenue,tertiary,599.8,1308.0,1.25,1.39
+675,20.294503756825634,False,Rindge Avenue,tertiary,170.1,1308.0,1.87,1.39
+2880,20.294503756825634,False,Rindge Avenue,tertiary,32.5,1308.0,0.93,1.39
+2812,20.294503756825634,False,Alewife Brook Parkway,trunk,9.1,1308.0,0.41,1.39
+3188,20.294503756825634,False,Alewife Brook Parkway,trunk,26.4,1308.0,0.41,1.39
+364,20.294503756825634,False,Rindge Avenue,tertiary,494.4,1308.0,1.25,1.39
+2991,20.9475183729719,False,Main Street,primary,303.8,1148.0,1.15,1.43
+55,21.915403109599993,False,Beacon Street,primary,90.1,393.0,0.26,1.5
+253,21.915403109599993,False,Somerville Avenue,primary,302.2,393.0,0.39,1.5
+287,21.915403109599993,False,Cambridge Street,secondary,31.9,393.0,0.23,1.5
+289,21.915403109599993,False,Cambridge Street,secondary,36.4,393.0,0.23,1.5
+351,21.915403109599993,False,Quincy Street,secondary,88.6,393.0,0.31,1.5
+2603,21.915403109599993,False,Cambridge Street,secondary,355.5,393.0,0.15,1.5
+468,23.8134199951769,False,Massachusetts Avenue,primary,113.6,393.0,0.2,1.63
+470,23.8134199951769,False,Brattle Street,primary,87.6,393.0,0.2,1.63
+1247,25.463998176839596,False,Tremont Street,primary,95.4,896.0,0.45,1.74
+1278,25.463998176839596,False,Tremont Street,primary,112.6,896.0,0.45,1.74
+1343,25.463998176839596,False,Cambridge Street,primary,255.1,896.0,0.45,1.74
+1760,25.463998176839596,False,Tremont Street,primary,128.2,896.0,0.3,1.74
+2772,25.859866632419198,False,Main Street,trunk,736.4,2093.0,0.44,1.77
+590,27.382482483147896,False,Massachusetts Avenue,primary,125.3,1853.0,1.24,1.87
+231,27.382482483147896,False,Massachusetts Avenue,primary,152.3,1853.0,1.24,1.87
+584,27.382482483147896,False,Massachusetts Avenue,primary,186.2,1853.0,1.24,1.87
+737,29.469525851465278,False,Soldiers Field Frontage Road Eastbound,primary,239.7,2874.0,0.96,2.01
+3471,31.65639216222621,False,Eliot Street,primary,118.1,2016.0,1.34,2.16
+3152,31.65639216222621,False,Eliot Street,primary,50.6,2016.0,1.01,2.16
+526,31.65639216222621,False,John F. Kennedy Street,primary,210.1,2016.0,1.34,2.16
+324,34.68535641443441,False,Massachusetts Avenue,primary,33.7,393.0,0.13,2.37
+3381,34.68535641443441,False,Massachusetts Avenue,primary,15.5,393.0,0.2,2.37
+3379,58.15115657022693,False,Massachusetts Avenue,primary,19.8,1947.0,1.95,3.97
+3019,58.15115657022693,False,Massachusetts Avenue,primary,128.3,1947.0,0.97,3.97
+255,58.54632377253074,False,Massachusetts Avenue,primary,81.3,1150.0,0.57,4.0
+361,58.54632377253074,False,Massachusetts Avenue,primary,187.6,1150.0,0.57,4.0
+240,58.69339264558448,False,Massachusetts Avenue,primary,419.1,1150.0,0.57,4.01
+237,58.69339264558448,False,Massachusetts Avenue,primary,53.0,1150.0,0.57,4.01
+286,59.0993510123385,False,Massachusetts Avenue,primary,63.6,1947.0,0.97,4.03
+555,60.6647368366996,False,Massachusetts Avenue,primary,145.0,1150.0,0.38,4.14
+604,60.6647368366996,False,Alewife Brook Parkway,trunk,63.2,1150.0,0.36,4.14
+248,60.6647368366996,False,Massachusetts Avenue,primary,419.5,1150.0,0.38,4.14
+3683,60.6647368366996,False,Alewife Brook Parkway,trunk,26.3,1150.0,0.36,4.14
+3401,60.6647368366996,False,Alewife Brook Parkway,trunk,484.5,1150.0,0.36,4.14
+2807,60.6647368366996,False,Alewife Brook Parkway,trunk,209.2,1150.0,0.72,4.14
+3056,60.6647368366996,False,Alewife Brook Parkway,trunk,104.0,1150.0,0.36,4.14
+333,60.6647368366996,False,Alewife Brook Parkway,trunk,81.2,1150.0,0.36,4.14
+861,61.8644735622413,False,Temple Place,secondary,371.5,2874.0,1.69,4.22
+1268,61.8644735622413,False,Washington Street,primary,95.3,2874.0,1.44,4.22
+514,70.62600012561347,False,Mount Auburn Street,primary,54.6,1912.0,0.96,4.82
+3523,70.69084318553041,False,Eliot Street,primary,61.2,2016.0,1.01,4.83
+2953,83.0817676035108,False,Mount Auburn Street,primary,284.8,1912.0,0.96,5.67
+223,83.4772349188238,False,Mount Auburn Street,primary,84.3,1912.0,0.96,5.7
+3378,84.5553774784446,False,Massachusetts Avenue,primary,1320.2,1947.0,0.65,5.77
+3020,96.53829562409169,False,Cambridge Street,secondary,230.2,1666.0,0.98,6.59
+712,108.37134300876028,False,Massachusetts Avenue,primary,199.5,2457.0,1.23,7.4
+2803,118.0618954755571,False,Somerville Avenue,primary,38.5,1947.0,0.97,8.06
+566,137.84313698857477,False,Cambridgepark Drive,secondary,106.4,2457.0,1.45,9.41
+2804,137.84313698857477,False,Cambridgepark Drive,secondary,7.6,2457.0,1.45,9.41
+401,198.08721854492228,False,Massachusetts Avenue,primary,220.0,2457.0,0.82,13.52
+794,350.2050580543248,False,Tremont Street,primary,120.3,2276.0,0.57,23.91
+469,412.1510620348449,False,Brattle Street,primary,24.8,3614.0,3.61,28.14
+659,412.1510620348449,False,Brattle Street,primary,87.6,3614.0,1.81,28.14
+3210,435.2361798660038,False,Peabody Street,primary,85.2,3614.0,1.81,29.71
+252,467.0611009980346,False,Somerville Avenue,primary,48.0,3001.0,3.0,31.88
+3777,467.0611009980346,False,Massachusetts Avenue,primary,213.2,3001.0,1.5,31.88
+315,489.82872532546185,False,Peabody Street,primary,27.5,3614.0,1.2,33.44
+658,1424.6918544962878,False,Brattle Street,primary,119.6,3928.0,1.96,97.26
+782,,True,Tremont Street,primary,278.3,5150.0,1.72,

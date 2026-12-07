@@ -21,12 +21,15 @@
  "construction_diff_in_diff_min": 0.043,
  "weekend_best_scale": 0.55,
  "braess": {
-  "segments_tested": 227,
-  "segments_negative": 17,
-  "largest_delta_vh": -8.16,
-  "base_total_vh": 1478.0,
-  "survive_all_variants": 13,
-  "best_lane_addition_vh": -30.0
+  "segments_tested": 219,
+  "segments_negative": 10,
+  "largest_delta_vh": -9.58,
+  "base_total_vh": 1464.9,
+  "survive_all_variants": 8,
+  "best_lane_addition_vh": -31.38,
+  "largest_delta_pct": -0.65,
+  "braess_threshold_vh": 0.01,
+  "solver_relative_gap": 6.9e-10
  },
  "seed": 0,
  "n_boot": 200

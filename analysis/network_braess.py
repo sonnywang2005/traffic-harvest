@@ -19,7 +19,8 @@ matches the observed 5pm ratio (mean 5:10-5:50 time / t0) from travel_times.csv.
 Only the ten pairs carry traffic: there is no background demand, so congestion
 and any Braess effect can only arise where the ten routes share road segments.
 
-Equilibrium: Frank-Wolfe (Wardrop user equilibrium). Then remove each edge that
+Equilibrium: Wardrop user equilibrium by path-based gradient projection, solved to a
+relative gap below 1e-9 (Frank-Wolfe is kept as equilibrium_fw for comparison). Then remove each edge that
 carries flow, re-solve, and record the change in total vehicle-hours; negative
 means removing the road helps (Braess's paradox).
 """
@@ -89,8 +90,101 @@ class Network:
                 x = p
         return flow, times
 
-    def equilibrium(self, od, alpha, beta, keep=None, iters=60):
-        """Frank-Wolfe user equilibrium. Returns (edge flow, OD times, total vehicle-hours)."""
+    def shortest(self, t, origins):
+        """Shortest-path distances and predecessors from each origin, plus the
+        cheapest edge index for every (u, v) so paths can be read as edge lists."""
+        g = self.graph(t)
+        dist, pred = dijkstra(g, indices=origins, return_predecessors=True)
+        key = {}
+        for e, (a, b) in enumerate(zip(self.u, self.v)):
+            if np.isfinite(t[e]) and (key.get((a, b)) is None or t[e] < t[key[(a, b)]]):
+                key[(a, b)] = e
+        return dist, pred, key
+
+    def equilibrium(self, od, alpha, beta, keep=None, iters=60, tol=1e-9, max_iter=1000):
+        """Wardrop user equilibrium by path-based gradient projection.
+
+        Each pair keeps a short list of routes. Every round, each pair's current
+        fastest route is added and cars move to it from slower routes by a Newton
+        step (time difference / slope of the time on the segments that differ).
+        Stops when the relative gap (total time on used routes vs. total time if
+        everyone took the current fastest route) is below `tol`. With ten pairs this
+        reaches a gap near 1e-9 in well under a second, so the small differences the
+        Braess test looks for are not solver error. `iters` is ignored (kept so old
+        calls still work). Returns (edge flow, OD times, total vehicle-hours);
+        the final relative gap is stored in self.last_gap.
+        """
+        t = self.time(np.zeros(len(self.t0)), alpha, beta, keep)
+        origins = np.unique([o for o, _, _ in od])
+        row = {o: i for i, o in enumerate(origins)}
+        dist, pred, key = self.shortest(t, origins)
+        if not all(np.isfinite(dist[row[o], d]) for o, d, _ in od):
+            return None
+
+        def path(o, d, pred_row, key):
+            edges, x_ = [], d
+            while x_ != o:
+                p = pred_row[x_]
+                edges.append(key[(p, x_)])
+                x_ = p
+            return np.array(edges[::-1], dtype=int)
+
+        def cost(x, idx):
+            return self.t0[idx] * (1 + alpha * (x[idx] / self.cap[idx]) ** beta)
+
+        def slope(x, idx):
+            xi = np.maximum(x[idx], 1e-9)
+            return self.t0[idx] * alpha * beta * xi ** (beta - 1) / self.cap[idx] ** beta
+
+        x = np.zeros(len(self.t0))
+        paths = []
+        for o, d, q in od:                                   # start: all-or-nothing
+            s = path(o, d, pred[row[o]], key)
+            paths.append([[s, q]])
+            x[s] += q
+        gap = np.inf
+        for _ in range(max_iter):
+            t = self.time(x, alpha, beta, keep)
+            dist, pred, key = self.shortest(t, origins)
+            used = np.where(np.isfinite(t), t, 0.0)
+            total = float(np.dot(x, used))
+            best = sum(q * dist[row[o], d] for o, d, q in od)
+            gap = (total - best) / total if total > 0 else 0.0
+            if gap < tol:
+                break
+            for k, (o, d, q) in enumerate(od):
+                P = paths[k]
+                s = path(o, d, pred[row[o]], key)
+                if not any(len(p[0]) == len(s) and np.array_equal(p[0], s) for p in P):
+                    P.append([s, 0.0])
+                pc = [cost(x, p[0]).sum() for p in P]
+                j = int(np.argmin(pc))
+                sj = P[j][0]
+                for i, p in enumerate(P):
+                    if i == j or p[1] <= 0:
+                        continue
+                    diff = np.setxor1d(p[0], sj)
+                    denom = slope(x, diff).sum()
+                    if denom <= 0:
+                        continue
+                    move = min(p[1], max(cost(x, p[0]).sum() - cost(x, sj).sum(), 0.0) / denom)
+                    if move <= 0:
+                        continue
+                    p[1] -= move
+                    P[j][1] += move
+                    x[p[0]] -= move
+                    x[sj] += move
+                paths[k] = [p for p in P if p[1] > 1e-9]
+            np.maximum(x, 0, out=x)
+        self.last_gap = gap
+        t = self.time(x, alpha, beta, keep)
+        _, times = self.all_or_nothing(t, od)
+        vh = float(np.sum(x * np.where(np.isfinite(t), t, 0)) / 3600)
+        return x, times, vh
+
+    def equilibrium_fw(self, od, alpha, beta, keep=None, iters=60):
+        """Frank-Wolfe user equilibrium (kept for comparison; converges slowly).
+        Returns (edge flow, OD times, total vehicle-hours)."""
         t = self.time(np.zeros(len(self.t0)), alpha, beta, keep)
         x, _ = self.all_or_nothing(t, od)
         if not np.all(np.isfinite(self.all_or_nothing(t, od)[1])):
@@ -261,7 +355,7 @@ def main():
     print(res["cal"].to_string(index=False))
     print(f"\nbase equilibrium: total {res['vh0']:.1f} vehicle-hours per hour of 5pm demand\n")
     rem = res["rem"]
-    print(f"== Removals: {len(rem)} used edges tested; {(rem.delta_vehicle_hours < 0).sum()} with negative change (Braess) ==")
+    print(f"== Removals: {len(rem)} used edges tested; {(rem.delta_vehicle_hours < -0.01).sum()} lower total time by more than 0.01 vh (Braess) ==")
     print(rem.head(args.top).to_string(index=False))
     print("\n== Additions: one extra lane on the most loaded edges ==")
     print(res["add"].to_string(index=False))

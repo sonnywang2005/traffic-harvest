@@ -1,5 +1,5 @@
 """
-Model vs no-model baseline (report section 6).  Author: Eric Lee.
+Model vs no-model baseline (report section 6).
 
 Everything is scored on the 6 held-out weekdays (Nov 23, 24, 30, Dec 1-3) with
 the mean absolute error (MAE) in minutes:  MAE = mean |predicted - observed|.

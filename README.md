@@ -19,6 +19,8 @@ About 8 minutes. Seed is recorded in the first cell (SEED = 0). Outputs go to re
 
 - final_project.ipynb : the full analysis, sections 1-12
 - analysis/congestion_model.py : pair model, fitting, baselines, bootstrap
+- analysis/baseline.py : held-out scoring, baseline comparisons and their uncertainty (Eric Lee)
+- analysis/construction.py : construction-zone natural experiment (Eric Lee)
 - analysis/network_braess.py : network model, equilibrium, road add/remove
 - analysis/fit_model.py, make_figures.py : command-line versions of sections 2-7 and the figures
 - analysis/build_network.py : downloads the OSM network (output already committed in data/network/)

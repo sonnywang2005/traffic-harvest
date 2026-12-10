@@ -1,0 +1,7 @@
+name,MAE_min,lo90,hi90,boot_sd,kind,uses_test_data
+model (shared beta),0.556,0.518,0.596,0.023,predictor,
+baseline: same-slot mean of train days,0.529,0.485,0.574,0.027,predictor,
+baseline: Mapbox typical,1.593,1.415,1.768,0.102,predictor,
+trip average (ignores time of day),0.808,,,,reference,False
+constant t0 (empty-road time),1.241,,,,reference,False
+noise floor: test-day slot median (uses test data; not a baseline),0.432,,,,reference,True

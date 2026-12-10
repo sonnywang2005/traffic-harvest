@@ -1,0 +1,4 @@
+check,what,estimate_min,uncertainty_min,low_min,high_min
+B (main),"noon-4 pm gap, work weeks Nov 12-24 minus no-work week Nov 30-Dec 3",-0.026,0.056,-0.138,0.086
+B (7 far controls),"same, without the two controls that touch Mass Ave near the zone",-0.007,0.07,-0.146,0.132
+A (planned),"afternoon rise, Harvard->Porter minus the 9 controls",0.042,0.868,-1.693,1.777

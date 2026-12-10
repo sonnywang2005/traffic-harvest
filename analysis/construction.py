@@ -1,5 +1,6 @@
 """
 Construction zone check: did the Mass Ave work slow down Harvard -> Porter?
+Written with AI help (Claude); checked by planted_effect_check.
 
 City of Cambridge (https://www.cambridgema.gov/massavepartialconstruction):
 trolley-pole removal on Mass Ave, Roseland St to Garden St, from the week of
